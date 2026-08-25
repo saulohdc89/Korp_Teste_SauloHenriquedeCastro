@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package estoque;
+
+option go_package = "estoque-service/pb";
+option csharp_namespace = "Faturamento.EstoqueGrpc";
+
+// Serviço de Estoque - responsável por produtos e controle de saldo.
+// O Faturamento (C#) é o CLIENTE deste serviço; o Estoque (Go) é o SERVIDOR.
+service EstoqueService {
+  // Consulta um produto pelo código
+  rpc ObterProduto (ObterProdutoRequest) returns (ProdutoResponse);
+
+  // Debita quantidade do saldo de um produto ao fechar uma nota.
+  // Precisa ser seguro para chamadas concorrentes (2 notas debitando o mesmo produto ao mesmo tempo).
+  rpc DebitarSaldo (DebitarSaldoRequest) returns (DebitarSaldoResponse);
+}
+
+message ObterProdutoRequest {
+  string codigo = 1;
+}
+
+message ProdutoResponse {
+  string codigo = 1;
+  string descricao = 2;
+  int32 saldo = 3;
+}
+
+message DebitarSaldoRequest {
+  string codigo = 1;
+  int32 quantidade = 2;
+  // Usado para simular indisponibilidade/erro do serviço de Estoque
+  // (requisito de "tratamento de falhas" do teste)
+  bool simular_falha = 3;
+}
+
+message DebitarSaldoResponse {
+  bool sucesso = 1;
+  int32 novo_saldo = 2;
+  string mensagem = 3;
+}

@@ -1,0 +1,6 @@
+@Faturamento_HostAddress = http://localhost:5063
+
+GET {{Faturamento_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

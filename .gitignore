@@ -1,0 +1,12 @@
+# Go
+estoque-service/estoque.db
+
+# .NET
+faturamento-service/Faturamento/bin/
+faturamento-service/Faturamento/obj/
+faturamento-service/Faturamento/faturamento.db
+
+# Angular
+frontend/korp-frontend/node_modules/
+frontend/korp-frontend/dist/
+frontend/korp-frontend/.angular/

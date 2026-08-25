@@ -1,0 +1,26 @@
+<h2>Produtos</h2>
+
+<form [formGroup]="form" (ngSubmit)="criarProduto()">
+  <input formControlName="codigo" placeholder="Código" />
+  <input formControlName="descricao" placeholder="Descrição" />
+  <input formControlName="saldo" type="number" placeholder="Saldo" />
+  <button type="submit" [disabled]="form.invalid || enviando()">
+    {{ enviando() ? 'Salvando...' : 'Cadastrar' }}
+  </button>
+</form>
+
+@if (carregando()) { <p>Carregando produtos...</p> }
+@if (erro()) { <p class="erro">{{ erro() }}</p> }
+
+@if (!carregando() && !erro()) {
+  <table>
+    <thead><tr><th>Código</th><th>Descrição</th><th>Saldo</th></tr></thead>
+    <tbody>
+      @for (produto of produtos(); track produto.codigo) {
+        <tr><td>{{ produto.codigo }}</td><td>{{ produto.descricao }}</td><td>{{ produto.saldo }}</td></tr>
+      } @empty {
+        <tr><td colspan="3">Nenhum produto cadastrado ainda.</td></tr>
+      }
+    </tbody>
+  </table>
+}

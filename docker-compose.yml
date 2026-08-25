@@ -1,0 +1,29 @@
+services:
+  estoque:
+    build:
+      context: .
+      dockerfile: estoque-service/Dockerfile
+    ports:
+      - "8080:8080"
+      - "50051:50051"
+
+  faturamento:
+    build:
+      context: .
+      dockerfile: faturamento-service/Dockerfile
+    ports:
+      - "5063:5063"
+    environment:
+      - EstoqueService__Endereco=http://estoque:50051
+    depends_on:
+      - estoque
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      - faturamento
+      - estoque

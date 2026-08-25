@@ -1,0 +1,46 @@
+<h2>Notas Fiscais</h2>
+
+<h3>Nova Nota</h3>
+<form [formGroup]="itemForm" (ngSubmit)="adicionarItem()">
+  <input formControlName="codigoProduto" placeholder="Código do produto" />
+  <input formControlName="quantidade" type="number" placeholder="Quantidade" />
+  <button type="submit" [disabled]="itemForm.invalid">Adicionar item</button>
+</form>
+
+@if (itensNota().length > 0) {
+  <ul>
+    @for (item of itensNota(); track $index; let i = $index) {
+      <li>
+        {{ item.codigoProduto }} - {{ item.quantidade }}
+        <button (click)="removerItem(i)">Remover</button>
+      </li>
+    }
+  </ul>
+  <button (click)="criarNota()" [disabled]="enviando()">
+    {{ enviando() ? 'Criando...' : 'Criar Nota' }}
+  </button>
+}
+
+@if (erro()) { <p class="erro">{{ erro() }}</p> }
+@if (mensagemImpressao()) { <p>{{ mensagemImpressao() }}</p> }
+
+<h3>Notas Criadas</h3>
+@if (carregando()) { <p>Carregando...</p> }
+
+@for (nota of notas(); track nota.id) {
+  <div class="nota">
+    <strong>Nota #{{ nota.numero }}</strong> - {{ nota.status }}
+    <ul>
+      @for (item of nota.itens; track item.id) {
+        <li>{{ item.codigoProduto }} x{{ item.quantidade }}</li>
+      }
+    </ul>
+    @if (nota.status === 'Aberta') {
+      <button (click)="imprimir(nota.id)" [disabled]="imprimindoId() === nota.id">
+        {{ imprimindoId() === nota.id ? 'Imprimindo...' : 'Imprimir' }}
+      </button>
+    }
+  </div>
+} @empty {
+  <p>Nenhuma nota criada ainda.</p>
+}
